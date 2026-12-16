@@ -51,7 +51,7 @@ step "elisp: full headless load"
 # worked example -- and it is worse than a cosmetic mis-setting, because the error
 # fires mid-expansion and takes the block's whole `:config' down with it (every
 # defun in it, every hook it registers).  So grep the log too.
-loadlog=$(mktemp -t check-load)
+loadlog=$(mktemp "${TMPDIR:-/tmp}/check-load.XXXXXX")
 trap 'rm -f "$loadlog"' EXIT
 if emacs -Q --batch --eval '(progn
       (setq debug-on-error t)

@@ -56,7 +56,7 @@ tmux has-session -t "=$sess" 2>/dev/null ||
         echo "etab: no byobu session '$sess'" >&2
         exit 1
     }
-tmux list-windows -t "=$sess" -F '#{window_name}' 2>/dev/null | grep -qxF -- "$win" ||
+grep -qxF -- "$win" <<<"$(tmux list-windows -t "=$sess" -F '#{window_name}' 2>/dev/null)" ||
     {
         echo "etab: no '$win' window in $sess (open it first)" >&2
         exit 1
